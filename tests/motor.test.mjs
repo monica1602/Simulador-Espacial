@@ -58,7 +58,7 @@ test('alerta solar real: continuar trabalhando soma mais exposição que o abrig
   M.responderEvento(a, 0); M.responderEvento(b, 1);
   assert.equal(M.acoesPermitidas(a), 1);
   const ra = M.jogarTurno(a, ['pesquisa']); const rb = M.jogarTurno(b, ['pesquisa', 'eva']);
-  assert.equal(ra.delta.exposicao, 0); assert.equal(rb.delta.exposicao, 18 + 3);
+  assert.equal(ra.delta.exposicao, 0); assert.equal(rb.delta.exposicao, 12 + 18 + 3);
   assert.ok(b.exposicao > a.exposicao);
 });
 

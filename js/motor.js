@@ -108,6 +108,7 @@
   }
 
   function sortearEvento(estado) {
+    estado.inicioTurno = { energia: estado.energia, oxigenio: estado.oxigenio, agua: estado.agua, comida: estado.comida, exposicao: estado.exposicao, ciencia: estado.ciencia };
     estado.evento = null;
     estado.resposta = null;
     if (estado.fim) return;
@@ -217,7 +218,7 @@
     }
 
     const c = CENARIOS[estado.cenario];
-    const antes = { energia: estado.energia, oxigenio: estado.oxigenio, agua: estado.agua, comida: estado.comida, exposicao: estado.exposicao, ciencia: estado.ciencia };
+    const antes = estado.inicioTurno || { energia: estado.energia, oxigenio: estado.oxigenio, agua: estado.agua, comida: estado.comida, exposicao: estado.exposicao, ciencia: estado.ciencia };
     const notas = [];
     const alerta = estado.evento && estado.evento.id === 'solar';
     const abrigado = emAbrigo(estado, lista);
