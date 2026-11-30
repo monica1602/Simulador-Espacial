@@ -87,7 +87,7 @@
     const modo = MODOS[o.modo] ? o.modo : 'completa';
     const semente = o.semente != null ? o.semente : Math.floor(Math.random() * 1e9);
     const estado = {
-      cenario, modo, semente, sorteios: 0,
+      cenario, modo, semente,
       turno: 1, totalTurnos: MODOS[modo].turnos, metaCiencia: MODOS[modo].metaCiencia,
       energia: CENARIOS[cenario].inicio.energia, oxigenio: CENARIOS[cenario].inicio.oxigenio,
       agua: CENARIOS[cenario].inicio.agua, comida: CENARIOS[cenario].inicio.comida, exposicao: 0, ciencia: 0,
@@ -103,10 +103,8 @@
     return estado;
   }
 
-  function aleatorio(estado) {
-    const r = gerador(estado.semente + estado.sorteios * 7919)();
-    estado.sorteios += 1;
-    return r;
+  function sorteio(estado, n) {
+    return gerador(estado.semente + estado.turno * 7919 + n * 104729)();
   }
 
   function sortearEvento(estado) {
@@ -120,7 +118,7 @@
     }
     if (estado.turno === 1) return;
     const modo = MODOS[estado.modo];
-    if (aleatorio(estado) >= modo.chanceEvento) return;
+    if (sorteio(estado, 0) >= modo.chanceEvento) return;
     const anterior = estado.historico.length ? estado.historico[estado.historico.length - 1].evento : null;
     const possiveis = CENARIOS[estado.cenario].eventos.filter(function (id) {
       if (id === anterior) return false;
@@ -133,7 +131,9 @@
       return true;
     });
     if (!possiveis.length) return;
-    const id = possiveis[Math.floor(aleatorio(estado) * possiveis.length)];
+    const todos = CENARIOS[estado.cenario].eventos;
+    const prioridade = function (id) { return sorteio(estado, 1 + todos.indexOf(id)); };
+    const id = possiveis.slice().sort(function (a, b) { return prioridade(a) - prioridade(b); })[0];
     estado.evento = { id };
   }
 
