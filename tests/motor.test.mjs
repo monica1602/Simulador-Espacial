@@ -145,3 +145,19 @@ test('conquistas refletem a partida', () => {
   const c = M.conquistas(e);
   for (const k of ['agricultor', 'cientista', 'paciencia']) assert.ok(c.includes(k));
 });
+
+test('repetir com outra estratégia mantém as mesmas emergências quando possível', () => {
+  const a = jogar('lua', 'completa', 123, e => validas(e, ['oxigenio', 'agua']));
+  const b = jogar('lua', 'completa', 123, e => validas(e, ['pesquisa', 'contato', 'oxigenio']));
+  const sorteados = h => h.historico.map(r => r.evento).filter(x => x && x !== 'estufa');
+  const n = Math.min(sorteados(a).length, sorteados(b).length);
+  assert.deepEqual(sorteados(a).slice(0, n), sorteados(b).slice(0, n));
+});
+
+test('na Lua dá para reciclar água e produzir oxigênio no mesmo turno com pouca água', () => {
+  const e = M.novoJogo({ cenario: 'lua', modo: 'treino', semente: 1 });
+  e.agua = 2;
+  assert.equal(M.bloqueio(e, 'oxigenio', ['agua']), null);
+  assert.ok(M.bloqueio(e, 'oxigenio', []));
+  M.jogarTurno(e, ['oxigenio', 'agua']);
+});
