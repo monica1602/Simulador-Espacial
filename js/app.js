@@ -133,8 +133,9 @@
     if (p.inicio) { usarCopia(); return Promise.resolve(); }
     $('#estado-donki').textContent = 'Buscando eventos na API da NASA…';
     return SE.donki.buscar(janela).then(function (r) {
-      jogo.solares = M.agendarSolares(r.eventos, r.inicio, c.passoDias, total);
-      jogo.fonteSolar = { tipo: 'aovivo', periodo: 'de ' + new Date(r.inicio).toLocaleDateString('pt-BR') + ' até hoje', quantos: r.eventos.length };
+      const inicioJogo = new Date(Date.parse(r.fim) - (total - 1) * c.passoDias * 86400000).toISOString();
+      jogo.solares = M.agendarSolares(r.eventos, inicioJogo, c.passoDias, total);
+      jogo.fonteSolar = { tipo: 'aovivo', periodo: 'de ' + new Date(inicioJogo).toLocaleDateString('pt-BR') + ' até hoje', quantos: r.eventos.length };
       $('#estado-donki').textContent = r.eventos.length ? r.eventos.length + ' evento(s) SEP observado(s) encontrados ao vivo.' : 'O Sol ficou calmo: nenhum evento SEP observado nesse período. Só haverá alertas de outros tipos.';
     }).catch(function () { usarCopia('Não foi possível falar com a API da NASA agora.'); });
   }

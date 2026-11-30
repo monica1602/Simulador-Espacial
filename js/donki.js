@@ -32,7 +32,7 @@ SE.donki = {
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.json();
     }).then(function (json) {
-      return { eventos: SE.donki.converter(json), inicio: inicio.toISOString() };
+      return { eventos: SE.donki.converter(json), inicio: inicio.toISOString(), fim: fim.toISOString() };
     });
   },
   copia: function () { return SE.DONKI_COPIA || []; }
