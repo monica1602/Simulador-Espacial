@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Base Segura · Simulador de Missões para Jovens Astronautas</title>
+  <meta name="description" content="Simulador educativo para crianças de 7 a 12 anos: comande uma base na Lua ou em Marte, com energia, oxigênio, água, comida e radiação. NASA Space Apps Challenge 2026.">
+  <link rel="icon" href="img/icone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo">
+    <a class="marca" href="#inicio" aria-label="Base Segura, página inicial">
+      <img src="img/icone.svg" alt="" width="40" height="40"><span>Base Segura</span>
+    </a>
+    <nav aria-label="Principal">
+      <a href="#inicio" data-nav="inicio">Início</a>
+      <a href="#jogar" data-nav="jogar">Jogar</a>
+      <a href="#projeto" data-nav="projeto">O projeto</a>
+      <a href="#fontes" data-nav="fontes">Fontes NASA</a>
+    </nav>
+    <div class="ajustes" role="group" aria-label="Acessibilidade">
+      <button type="button" id="bt-texto" aria-pressed="false" title="Texto maior">A+</button>
+      <button type="button" id="bt-contraste" aria-pressed="false" title="Alto contraste">◐</button>
+      <button type="button" id="bt-movimento" aria-pressed="false" title="Menos movimento">⏸</button>
+    </div>
+  </header>
+
+  <main id="conteudo" tabindex="-1">
+    <!-- 1. Tela inicial -->
+    <section id="v-inicio" class="vista" aria-labelledby="t-inicio">
+      <div class="heroi">
+        <div class="heroi-texto">
+          <p class="selo">NASA Space Apps Challenge 2026 · 7 a 12 anos</p>
+          <h1 id="t-inicio">Base Segura</h1>
+          <p class="sub">Academia de Jovens Astronautas</p>
+          <p>Comande uma base na <strong>Lua</strong> ou em <strong>Marte</strong>. Você só tem tempo para <strong>duas tarefas por turno</strong>, e toda escolha tem um custo. Consegue manter a tripulação segura e ainda fazer ciência?</p>
+          <div class="botoes">
+            <a class="bt grande primario" href="#jogar">🚀 Começar missão</a>
+            <a class="bt grande" href="#projeto">Como foi pensado</a>
+          </div>
+        </div>
+        <div class="heroi-cena" id="cena-inicio" aria-hidden="true"></div>
+      </div>
+      <div class="cartoes tres">
+        <article class="cartao"><h2>⚡ Energia</h2><p>Painéis solares enchem a bateria. Na Lua, a noite dura umas duas semanas. Em Marte, a poeira apaga os painéis.</p></article>
+        <article class="cartao"><h2>🫧 Suporte à vida</h2><p>Oxigênio, água e comida acabam todo turno. Produzir, reciclar e plantar gasta energia.</p></article>
+        <article class="cartao"><h2>🛡️ Radiação</h2><p>Sair da base dá ciência, mas soma exposição. Em alertas solares reais da NASA, corra para o abrigo.</p></article>
+      </div>
+      <p class="aviso">Os números do jogo são uma escala didática (0 a 100), não medições reais. As ideias científicas vêm de fontes da NASA, citadas em cada explicação.</p>
+    </section>
+
+    <!-- Jogo -->
+    <section id="v-jogar" class="vista" aria-labelledby="t-jogar" hidden>
+      <h1 id="t-jogar" class="visualmente-oculto">Jogar</h1>
+
+      <!-- 2. Seleção de missão -->
+      <div id="s-missao" class="tela">
+        <h2>Escolha a missão</h2>
+        <div class="cartoes tres" id="lista-modos"></div>
+        <div id="historico-inicio"></div>
+      </div>
+
+      <!-- 3. Lua ou Marte -->
+      <div id="s-local" class="tela" hidden>
+        <button type="button" class="bt voltar" data-ir="s-missao">← Voltar</button>
+        <h2>Onde fica sua base?</h2>
+        <div class="cartoes dois" id="lista-locais"></div>
+        <div id="periodo-solar" hidden>
+          <h3>Escolha um período real de atividade do Sol</h3>
+          <p>As datas de eventos de partículas solares (SEP) registrados no NASA DONKI viram alertas no jogo.</p>
+          <div class="opcoes" id="lista-periodos" role="radiogroup" aria-label="Período solar"></div>
+          <p id="estado-donki" class="nota" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <!-- 4. Introdução -->
+      <div id="s-intro" class="tela" hidden>
+        <button type="button" class="bt voltar" data-ir="s-local">← Voltar</button>
+        <div class="intro">
+          <div class="lia" aria-hidden="true">👩🏽‍🚀</div>
+          <div>
+            <h2 id="intro-titulo"></h2>
+            <ol id="intro-texto" class="historia"></ol>
+            <p><button type="button" class="bt ouvir" data-ouvir="intro-texto">🔊 Ouvir</button></p>
+            <div class="regras">
+              <h3>Como jogar</h3>
+              <ul>
+                <li>Cada turno, escolha <strong>2 tarefas</strong> e aperte <strong>Confirmar turno</strong>.</li>
+                <li>Todo turno a tripulação usa <strong>10 de oxigênio, 8 de água e 8 de comida</strong>.</li>
+                <li>Se oxigênio, água ou comida chegar a zero, ou a exposição chegar a 100, a tripulação é resgatada.</li>
+                <li>Repetir a mesma tarefa de ciência no turno seguinte rende metade: a equipe cansa.</li>
+                <li>Meta de ciência: <strong id="intro-meta"></strong>.</li>
+              </ul>
+            </div>
+            <div class="botoes">
+              <button type="button" class="bt grande primario" id="bt-iniciar">Começar agora</button>
+              <button type="button" class="bt grande" id="bt-quiz-antes">Fazer o teste rápido antes (5 perguntas)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Teste rápido -->
+      <div id="s-quiz" class="tela" hidden>
+        <h2 id="quiz-titulo">Teste rápido</h2>
+        <form id="form-quiz"></form>
+      </div>
+
+      <!-- 5 e 6. Painel da base e decisões -->
+      <div id="s-painel" class="tela" hidden>
+        <div class="painel-topo">
+          <div>
+            <h2 id="painel-titulo"></h2>
+            <p id="painel-turno" class="turno"></p>
+          </div>
+          <button type="button" class="bt" id="bt-abandonar">Sair da missão</button>
+        </div>
+        <div class="painel">
+          <div class="coluna-cena">
+            <div id="cena" class="cena" role="img" aria-label=""></div>
+            <div id="recursos" class="recursos" aria-live="polite"></div>
+          </div>
+          <div class="coluna-decisoes">
+            <div class="lia-dica" id="lia-dica" aria-live="polite"></div>
+            <div class="orcamento" id="orcamento"></div>
+            <h3 id="t-decisoes">Escolha as tarefas</h3>
+            <div class="acoes" id="acoes" role="group" aria-labelledby="t-decisoes"></div>
+            <button type="button" class="bt grande primario" id="bt-confirmar">Confirmar turno</button>
+            <details class="diario"><summary>Diário da missão</summary><ol id="diario"></ol></details>
+          </div>
+        </div>
+      </div>
+
+      <!-- 9. Resultado -->
+      <div id="s-resultado" class="tela" hidden>
+        <div class="resultado" id="resultado"></div>
+      </div>
+
+      <!-- 10. Relatório -->
+      <div id="s-relatorio" class="tela" hidden>
+        <div id="relatorio"></div>
+      </div>
+    </section>
+
+    <!-- Projeto -->
+    <section id="v-projeto" class="vista texto-longo" aria-labelledby="t-projeto" hidden>
+      <h1 id="t-projeto">O projeto</h1>
+      <div id="projeto"></div>
+    </section>
+
+    <!-- Fontes -->
+    <section id="v-fontes" class="vista texto-longo" aria-labelledby="t-fontes" hidden>
+      <h1 id="t-fontes">Fontes científicas</h1>
+      <div id="fontes"></div>
+    </section>
+  </main>
+
+  <!-- 7. Alertas e emergências -->
+  <dialog id="d-alerta" aria-labelledby="alerta-titulo">
+    <div class="alerta">
+      <p class="alerta-icone" id="alerta-icone" aria-hidden="true"></p>
+      <h2 id="alerta-titulo"></h2>
+      <div id="alerta-real"></div>
+      <p>O que a equipe vai fazer?</p>
+      <div class="respostas" id="alerta-respostas"></div>
+      <details><summary>Por quê isso acontece?</summary><div id="alerta-ciencia"></div></details>
+    </div>
+  </dialog>
+
+  <!-- 8. Explicação científica e resumo do turno -->
+  <dialog id="d-turno" aria-labelledby="turno-titulo">
+    <div class="resumo-turno">
+      <h2 id="turno-titulo"></h2>
+      <ul id="turno-mudancas" class="mudancas"></ul>
+      <ul id="turno-notas" class="notas"></ul>
+      <div class="explicacao" id="turno-ciencia"></div>
+      <div class="botoes">
+        <button type="button" class="bt ouvir" data-ouvir="d-turno">🔊 Ouvir</button>
+        <button type="button" class="bt grande primario" id="bt-proximo">Próximo turno</button>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="rodape">
+    <p>Projeto educativo para o NASA Space Apps Challenge 2026. Não é um produto oficial da NASA. Dados de clima espacial: NASA CCMC DONKI. Sem login, sem anúncios e sem coleta de dados: o progresso fica só neste navegador.</p>
+    <p><a href="https://github.com/monica1602/Simulador-Espacial">Código no GitHub</a></p>
+  </footer>
+
+  <script src="data/donki-sep.js"></script>
+  <script src="js/motor.js"></script>
+  <script src="js/dados.js"></script>
+  <script src="js/projeto.js"></script>
+  <script src="js/cena.js"></script>
+  <script src="js/donki.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
