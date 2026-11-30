@@ -177,7 +177,7 @@
     if (id === 'estufa' && estado.tempestade > 0 && estado.economia) return 'Luzes da estufa desligadas no modo economia.';
     if ((id === 'eva' || (id === 'manutencao' && estado.cenario === 'marte')) && emAbrigo(estado, escolhidas)) return 'A equipe está no abrigo.';
     if (id === 'abrigo' && escolhidas.some(function (a) { return a === 'eva' || (a === 'manutencao' && estado.cenario === 'marte'); })) return 'Alguém está do lado de fora.';
-    if (id === 'oxigenio' && c.aguaParaOxigenio > estado.agua) return 'Falta água para separar o oxigênio.';
+    if (id === 'oxigenio' && c.aguaParaOxigenio > estado.agua + (escolhidas.indexOf('agua') >= 0 ? 16 : 0)) return 'Falta água para separar o oxigênio.';
     if (id === 'contato' && estado.mensagens.length) return 'Já há uma mensagem a caminho.';
     const gasto = escolhidas.reduce(function (s, a) { return s + ACOES[a].energia; }, 0);
     if (escolhidas.indexOf(id) < 0 && gasto + ACOES[id].energia > Math.max(0, energiaDisponivel(estado))) return 'Energia insuficiente.';
@@ -212,7 +212,7 @@
     if (new Set(lista).size !== lista.length) throw new Error('Ação repetida no mesmo turno');
     for (let i = 0; i < lista.length; i++) {
       if (!ACOES[lista[i]]) throw new Error('Ação desconhecida: ' + lista[i]);
-      const motivo = bloqueio(estado, lista[i], lista.slice(0, i));
+      const motivo = bloqueio(estado, lista[i], lista.filter(function (_, j) { return j !== i; }));
       if (motivo) throw new Error(motivo);
     }
 
