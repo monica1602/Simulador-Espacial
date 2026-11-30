@@ -313,6 +313,7 @@
     renderPainel();
   });
   $('#d-alerta').addEventListener('cancel', function (ev) { ev.preventDefault(); });
+  $('#d-turno').addEventListener('cancel', function (ev) { ev.preventDefault(); $('#bt-proximo').click(); });
 
   function abrirDialogo(d) { if (typeof d.showModal === 'function') { if (!d.open) d.showModal(); } else d.setAttribute('open', ''); }
   function fecharDialogo(d) { if (typeof d.close === 'function' && d.open) d.close(); else d.removeAttribute('open'); }
