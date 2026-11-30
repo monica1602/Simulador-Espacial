@@ -7,7 +7,7 @@
 * { box-sizing: border-box; }
 html { font-size: var(--fonte); }
 body { margin: 0; font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; background: radial-gradient(circle at 20% 0%, #1d2a66 0, var(--fundo) 55%); color: var(--texto); line-height: 1.5; min-height: 100vh; }
-body.texto-grande { --fonte: 22px; }
+html.texto-grande { --fonte: 22px; }
 body.contraste { --fundo: #000; --fundo2: #000; --cartao: #000; --borda: #fff; --texto: #fff; --suave: #fff; --primario: #ffff00; --primario-txt: #000; background: #000; }
 body.contraste .cartao, body.contraste .acao, body.contraste dialog { border-width: 3px; }
 a { color: var(--azul); }

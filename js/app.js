@@ -13,7 +13,7 @@
   /* ---------- Acessibilidade ---------- */
   const prefs = guardar.ler('prefs', { texto: false, contraste: false, movimento: false });
   function aplicarPrefs() {
-    document.body.classList.toggle('texto-grande', prefs.texto);
+    document.documentElement.classList.toggle('texto-grande', prefs.texto);
     document.body.classList.toggle('contraste', prefs.contraste);
     document.body.classList.toggle('sem-movimento', prefs.movimento);
     $('#bt-texto').setAttribute('aria-pressed', prefs.texto);
