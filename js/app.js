@@ -244,7 +244,7 @@
       let motivo = marcada ? null : M.bloqueio(e, id, outras);
       if (!marcada && !motivo && jogo.escolhidas.length >= max) motivo = 'Já escolheu ' + max + ' tarefa' + (max > 1 ? 's' : '') + '.';
       const repetida = (id === 'pesquisa' || id === 'eva') && e.ultimaAcoes.indexOf(id) >= 0;
-      const alerta = id === 'eva' && e.evento && e.evento.id === 'solar' && !M.emAbrigo(e, outras);
+      const alerta = (id === 'eva' || (id === 'manutencao' && e.cenario === 'marte')) && e.evento && e.evento.id === 'solar' && !M.emAbrigo(e, outras);
       return '<button type="button" class="acao' + (marcada ? ' marcada' : '') + '" data-acao="' + id + '" aria-pressed="' + marcada + '"' + (motivo ? ' aria-disabled="true"' : '') + '>' +
         '<span class="acao-icone" aria-hidden="true">' + t.icone + '</span><span class="acao-nome">' + t.nome + '</span>' +
         '<span class="acao-custo">⚡ −' + M.ACOES[id].energia + '</span><span class="acao-efeito">' + esc(t[e.cenario]) + '</span>' +

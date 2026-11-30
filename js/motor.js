@@ -259,7 +259,7 @@
         estado.flags.geradorDanificado = false;
         estado.flags.vazando = false;
         estado.flags.paineisDanificados = false;
-        if (estado.cenario === 'marte') { estado.sujeira = 0; estado.exposicao += 3; }
+        if (estado.cenario === 'marte') { estado.sujeira = 0; estado.exposicao += (alerta && !abrigado) ? 9 : 3; }
       } else if (id === 'contato') {
         if (c.atrasoComunicacao) { estado.mensagens.push({ enviadaNoTurno: estado.turno }); notas.push('mensagemEnviada'); }
         else { estado.ciencia += 1; notas.push('respostaImediata'); }
