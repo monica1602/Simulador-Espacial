@@ -2,6 +2,8 @@
 
 **Jogue agora:** https://monica1602.github.io/Simulador-Espacial/
 
+**Apresentação em slides:** [PDF](apresentacao/Base-Segura-apresentacao.pdf) (abre no navegador) · [PowerPoint](apresentacao/Base-Segura-apresentacao.pptx) (editável)
+
 Simulador web educativo criado para o desafio **"Crie um Simulador de Treinamento de Missões para Jovens Astronautas"** do NASA Space Apps Challenge 2026. Crianças de **7 a 12 anos** comandam uma base na **Lua** ou em **Marte** e descobrem, jogando, que toda decisão de engenharia tem **benefícios, custos, riscos e consequências que aparecem depois**.
 
 > Frase do projeto: "Duas tarefas por turno, uma base para manter viva. Cada escolha tem um custo, e a ciência real da NASA explica por quê."
